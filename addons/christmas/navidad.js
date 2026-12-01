@@ -50,16 +50,7 @@
         toggleButton.className = "navidad-toggle";
         toggleButton.type = "button";
         toggleButton.setAttribute("aria-pressed", "false");
-        toggleButton.textContent = "🎄 Activar Modo Navideño";
-
-        // Estrella interactiva
-        starButton = document.createElement("button");
-        starButton.id = "sjpii-navidad-star";
-        starButton.className = "navidad-star";
-        starButton.type = "button";
-        starButton.textContent = "⭐";
-        starButton.setAttribute("aria-label", "Ver mensaje navideño");
-        starButton.hidden = true;
+        toggleButton.textContent = "🎄";
 
         // Mensaje emergente
         messageBox = document.createElement("div");
@@ -191,7 +182,7 @@
 
         effectsContainer.setAttribute("aria-hidden", "false");
 
-        toggleButton.textContent = "✕ Desactivar Modo Navideño";
+        toggleButton.textContent = "✕";
         toggleButton.setAttribute("aria-pressed", "true");
 
         starButton.hidden = false;
@@ -220,7 +211,7 @@
 
         effectsContainer.setAttribute("aria-hidden", "true");
 
-        toggleButton.textContent = "🎄 Activar Modo Navideño";
+        toggleButton.textContent = "🎄";
         toggleButton.setAttribute("aria-pressed", "false");
 
         starButton.hidden = true;
