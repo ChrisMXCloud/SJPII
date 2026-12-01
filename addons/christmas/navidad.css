@@ -2,7 +2,6 @@
 /* ==========================================
    PARROQUIA SAN JUAN PABLO II
    MÓDULO INDEPENDIENTE: MODO NAVIDEÑO
-   Archivo: addons/navidad/navidad.css
 ========================================== */
 
 /* ==========================================
@@ -244,68 +243,6 @@ body.sjpii-navidad-active #sjpii-navidad-effects {
 
     100% {
         transform: translate3d(-8px, 110vh, 0) rotate(360deg);
-    }
-}
-
-/* ==========================================
-   ESTRELLA DE BELÉN
-========================================== */
-
-.navidad-star {
-    position: fixed;
-    top: 65px;
-    right: 35px;
-
-    z-index: 99985;
-
-    width: 48px;
-    height: 48px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    padding: 0;
-
-    color: #ffffff;
-    background: transparent;
-
-    border: none;
-
-    font-size: 35px;
-
-    cursor: pointer;
-
-    pointer-events: auto;
-
-    filter:
-        drop-shadow(0 0 7px #fff1a8)
-        drop-shadow(0 0 16px #e8c45e);
-
-    animation: navidad-star-glow 2.5s ease-in-out infinite;
-
-    transition: transform 0.3s ease;
-}
-
-.navidad-star:hover {
-    transform: scale(1.25) rotate(15deg);
-}
-
-.navidad-star[hidden] {
-    display: none !important;
-}
-
-@keyframes navidad-star-glow {
-    0%, 100% {
-        filter:
-            drop-shadow(0 0 5px #fff1a8)
-            drop-shadow(0 0 10px #e8c45e);
-    }
-
-    50% {
-        filter:
-            drop-shadow(0 0 12px #ffffff)
-            drop-shadow(0 0 24px #e8c45e);
     }
 }
 
