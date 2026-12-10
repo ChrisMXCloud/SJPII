@@ -1,266 +1,469 @@
 <!DOCTYPE html>
-<html class="no-js" lang="es">
+<html lang="es">
 <head>
-    <meta charset="utf-8">
-    <title>Parroquia San Juan Pablo II</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
 
-        <!-- Interfaz -->
-    <link rel="stylesheet" href="../addons/base.css">
-    <link rel="stylesheet" href="../addons/main.css">
-    <link rel="stylesheet" href="../addons/navbar.css">
-    <link rel="stylesheet" href="../addons/christmas/navidad.css">
+    <title>Servidor no disponible</title>
+    
+    <link rel="icon" href="../recursos-visuales/SanJuanPabloII.webp" type="image/png">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- JavaScript -->
-    <script src="../addons/site.js"></script>
-    <script src="../addons/christmas/navidad.js" defer></script>
-    
-    <!-- Icono del Sitio Web -->
-    <link rel="icon" href="../images/PSJPII.svg" type="image/png">
-    
-    <!-- En caso de que el usuario no tenga JavaScript Activo -->
-    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <style>
+        /* ==========================================
+           SERVER ERROR — CONFIGURACIÓN
+        ========================================== */
+
+        :root {
+            --background: #080808;
+            --foreground: #ffffff;
+            --secondary: #888888;
+            --muted: #454545;
+
+            --accent: #ffffff;
+            --error: #ff5555;
+
+            --font: 'Inter', sans-serif;
+
+            --logo-size: 80px;
+            --logo-radius: 10px;
+        }
+
+        /* RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: var(--background);
+            color: var(--foreground);
+            font-family: var(--font);
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ==========================================
+           FONDO
+        ========================================== */
+
+        .background {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+
+            background:
+                radial-gradient(
+                    ellipse at 50% 42%,
+                    rgba(255, 70, 70, 0.055),
+                    transparent 55%
+                ),
+                var(--background);
+        }
+
+        .noise {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.035;
+
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        /* ==========================================
+           CONTENEDOR
+        ========================================== */
+
+        .page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 30px 24px;
+            text-align: center;
+
+            animation: fadeIn 1s ease both;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* ==========================================
+           LOGO 1:1
+        ========================================== */
+
+        .logo-wrapper {
+            width: var(--logo-size);
+            height: var(--logo-size);
+            margin-bottom: 35px;
+
+            position: relative;
+
+            animation: logoEntrance 1.2s cubic-bezier(.16,1,.3,1) both;
+        }
+
+        .logo {
+            width: 100%;
+            height: 100%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: var(--logo-radius);
+
+            background: linear-gradient(
+                145deg,
+                #242424,
+                #101010
+            );
+
+            border: 1px solid rgba(255,255,255,0.10);
+
+            box-shadow:
+                0 15px 50px rgba(0,0,0,0.5),
+                inset 0 1px rgba(255,255,255,0.06);
+
+            overflow: hidden;
+        }
+
+        /* Sustituir este contenido por una imagen */
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .logo-placeholder {
+            font-size: 27px;
+            font-weight: 600;
+            letter-spacing: -2px;
+            color: white;
+        }
+
+        /* ==========================================
+           INDICADOR DE ESTADO
+        ========================================== */
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+
+            padding: 9px 14px;
+            margin-bottom: 24px;
+
+            border: 1px solid rgba(255,85,85,0.18);
+            border-radius: 50px;
+
+            background: rgba(255,85,85,0.055);
+
+            color: #ff7777;
+
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+
+            animation: slideUp .8s ease .2s both;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+
+            background: var(--error);
+            border-radius: 50%;
+
+            box-shadow: 0 0 12px rgba(255,85,85,.7);
+
+            animation: pulse 1.8s infinite;
+        }
+
+        /* ==========================================
+           TÍTULO Y DESCRIPCIÓN
+        ========================================== */
+
+        .content {
+            animation: slideUp .9s ease .3s both;
+        }
+
+        .content h1 {
+            font-size: clamp(25px, 5vw, 34px);
+            font-weight: 500;
+            letter-spacing: -1.5px;
+            line-height: 1.3;
+        }
+
+        .content p {
+            margin-top: 16px;
+
+            color: var(--secondary);
+
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 1.9;
+        }
+
+        /* ==========================================
+           BOTÓN DE REINTENTO
+        ========================================== */
+
+        .actions {
+            margin-top: 32px;
+
+            animation: slideUp .9s ease .5s both;
+        }
+
+        .retry-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 11px;
+
+            padding: 15px 25px;
+
+            border: none;
+            border-radius: 50px;
+
+            background: white;
+            color: #080808;
+
+            font-family: var(--font);
+            font-size: 13px;
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition: .35s ease;
+        }
+
+        .retry-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(255,255,255,.12);
+        }
+
+        .retry-button:active {
+            transform: scale(.96);
+        }
+
+        .retry-icon {
+            font-size: 17px;
+            transition: transform .5s ease;
+        }
+
+        .retry-button:hover .retry-icon {
+            transform: rotate(90deg);
+        }
+
+        .retry-button.loading .retry-icon {
+            animation: rotate 1s linear infinite;
+        }
+
+        /* ==========================================
+           MENSAJE INFERIOR
+        ========================================== */
+
+        .footer {
+            position: absolute;
+            bottom: 35px;
+
+            width: 100%;
+            padding: 0 20px;
+
+            text-align: center;
+
+            color: var(--muted);
+
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+
+            animation: fadeIn 1.5s ease .7s both;
+        }
+
+        /* ==========================================
+           ANIMACIONES
+        ========================================== */
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(22px);
+                filter: blur(5px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+                filter: blur(0);
+            }
+        }
+
+        @keyframes logoEntrance {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(.85);
+                filter: blur(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+                box-shadow: 0 0 12px rgba(255,85,85,.7);
+            }
+
+            50% {
+                opacity: .4;
+                box-shadow: 0 0 3px rgba(255,85,85,.2);
+            }
+        }
+
+        @keyframes rotate {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ==========================================
+           RESPONSIVE
+        ========================================== */
+
+        @media (max-width: 600px) {
+            :root {
+                --logo-size: 68px;
+                --logo-radius: 19px;
+            }
+
+            .content p {
+                font-size: 13px;
+            }
+
+            .footer {
+                bottom: 25px;
+                font-size: 9px;
+            }
+        }
+
+        /* ACCESIBILIDAD */
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
 </head>
-<body id="top">
 
-    <!-- Pantalla de Carga -->
-    <div id="preloader">
-        <div id="loader" class="dots-jump">
-            <div></div>
-            <div></div>
-            <div></div>
-        </div>
-    </div>
+<body>
 
-    <!-- Barra de Navegacion -->
-    <header class="s-header">
-        <a class="header-menu-toggle" href="#">
-            <span>Menu</span>
-        </a>
-        <div class="header-logo">
-            <a class="site-logo" href="https://www.vatican.va/content/vatican/es/holy-father/giovanni-paolo-ii.html">
-                <img style="height: 30px; width: auto;" src="../images/SanJuanPabloIIPomoca.png"
-                    alt="Parroquia San Juan Pablo II">
-            </a>
-        </div>
-        <nav class="header-nav-wrap">
-            <ul class="header-nav">
-                <li class="current smoothscroll">
-                    <a href="#inicio">Inicio</a>
-                </li>
-                <li>
-                    <a href="https://sanjuanpabloiipomoca.org/PSJPII-News">PSJPII News</a>
-                </li>
-                <li>
-                    <a href="https://sanjuanpabloiipomoca.org/JxSJPII">Juntos X San Juan Pablo II</a>
-                </li>
-                <li>
-                    <a href="https://www.facebook.com/ParroquiaSanJuanPabloII.Pomoca">
-                        Facebook
-                    </a>
-                </li>
-                <li>
-                    <a href="https://diocesisdetabasco.org.mx/">
-                Diócesis de Tabasco
-                    </a>
-                </li>
-            </ul>
-        </nav>
-    </header>
+    <div class="background"></div>
+    <div class="noise"></div>
 
-    <!-- Inicio -->
-    <section class="s-hero"
-        data-parallax="scroll"
-        data-image-src="../images/background.webp"
-        data-natural-width="3000"
-        data-position-y="center">
-        <div class="row hero-content">
-            <div class="column large-full hero-content__text">
-                <h1>Parroquia San Juan Pablo II</h1>
-                <p class="lead" style="color:#FFF!important;">
-                    ¡No tengáis miedo!<br>
-                    Abrid de par en par las puertas a Cristo.
-                </p>
-                <div class="hero-content__buttons">
-                    <a href="https://sanjuanpabloiipomoca.org/PSJPII-News"
-                        class="btn btn--stroke smoothscroll">
-                        PSJPII News
-                    </a>
-                    <a href="#horarios"
-                        class="btn btn--stroke smoothscroll">
-                        SANTAS MISAS
-                    </a>
+    <main class="page">
+
+        <section class="container">
+
+            <div class="logo-wrapper">
+                <div class="logo">
+                    <img src="recursos-visuales/ricxrdez.webp" alt="Logo">
+
                 </div>
             </div>
-        </div>
-    </section>
 
-<!-- Bienvenida -->
-<section id="inicio" class="s-about">
-    <div class="row row-y-center about-content">
-        <div class="column large-full">
-            <div class="lead">
-                ¡Hola! ¡Qué gusto tenerte por aquí!
-                Somos una comunidad que comparte la alegría de vivir
-                nuestra fe, crecer en el amor y caminar juntos de la mano
-                de Cristo, siguiendo el ejemplo de
-                <b>San Juan Pablo II.</b>
+            <div class="status">
+                <span class="status-dot"></span>
+            Internal Code: Error 503
             </div>
-            <div>
-                Te damos la bienvenida a la
-                <b>Página Oficial</b>
-                de la
-                <b>Parroquia San Juan Pablo II.</b>
-                <br><br>
-                <b>¡Esta es tu casa!</b>
-                Aquí siempre serás bienvenido. Queremos que te sientas
-                parte de nuestra familia, que encuentres un espacio
-                para compartir, orar, celebrar la Eucaristía y acercarte
-                cada día más a Cristo junto a tus hermanos.
-                <br><br>
-                Nos alegra mucho que estés aquí.
-                ¡Que Dios te bendiga y te acompañe siempre!
+
+            <div class="content">
+
+                <h1>
+                    ¡Ups! Nuestro servidor está caído.
+                </h1>
+
+                <p>
+                    Parece que algo salió mal de nuestro lado.
+                    Estamos trabajando para solucionarlo.
+                    Por favor, inténtalo nuevamente más tarde.
+                </p>
+
             </div>
-        </div>
-    </div>
-</section>
 
-<!-- Horarios -->
-<section style="padding-top: 5rem;" id="horarios" class="s-events">
-    <div class="row events-header">
-        <div class="column">
-        </div>
-    </div>
-    <div class="row block-large-1-2 block-900-full events-list">
+            <!-- ACCIONES -->
+            <div class="actions">
 
-        <!-- Horarios de Misas -->
-        <div class="column events-list__item">
-            <h3 class="display-1">
-                Santas Misas Ordinarias
-            </h3>
-            <ul class="events-list__meta">
-                <li><strong>DOMINGO:</strong> 7:00 AM, 8:30 AM, 10:00 AM, 12:00 PM, 1:15 PM, 7:00 PM y 8:10 PM</li>
-                <li><strong>LUNES:</strong> No hay servicio</li>
-                <li><strong>MARTES:</strong> 8:00 AM y 7:00 PM</li>
-                <li><strong>MIÉRCOLES:</strong> 8:00 AM y 7:00 PM</li>
-                <li><strong>JUEVES:</strong> 8:00 AM y 7:00 PM</li>
-                <li><strong>VIERNES:</strong> 8:00 AM y 7:00 PM</li>
-                <li><strong>SÁBADO:</strong> 7:00 PM</li>
-            </ul>
-        </div>
+                <button class="retry-button" id="retryButton">
 
-        <!-- Horarios Especiales -->
-        <div class="column events-list__item">
-            <h3 class="display-1">
-                Eventos Especiales
-            </h3>
-            <ul class="events-list__meta">
-                <li>
-                    <strong>Hora Santa:</strong>
-                    Jueves 7:45 PM
-                </li>
-            </ul>
-        </div>
+                    <span class="retry-icon">↻</span>
 
-        <!-- Servicio de Atencion al Pueblo -->
-        <div class="column events-list__item">
-            <h3 class="display-1">
-                Horarios de Atención
-            </h3>
-            <ul class="events-list__meta">
-                <li>
-                    <strong>Pbro. Lic. Bartolo:</strong>
-                    Martes y Jueves
-                    5:00 PM - 6:40 PM
-                </li>
-                <li>
-                    <strong>Pbro. Lic. Miguel:</strong>
-                    Miércoles y Viernes
-                    5:00 PM - 6:40 PM
-                </li>
-            </ul>
-        </div>
+                    Reintentar
 
-        <!-- Comunicación -->
-        <div class="column events-list__item">
-            <h3 class="display-1">
-                Comunicación
-            </h3>
-            <ul class="events-list__meta">
-                <li>
-                    <strong>Facebook:</strong>
-                    <a href="https://www.facebook.com/ParroquiaSanJuanPabloII.Pomoca"
-                       target="_blank">
-                        Ir a Facebook
-                    </a>
-                </li>
-            </ul>
-        </div>
-    </div>
-</section>
+                </button>
 
-<!-- Ubicación -->
-<section style="padding-top: 5rem;" id="ubicanos" class="s-events">
-    <div class="row events-header">
-        <div class="column">
-            <h2 class="head">
-                Localiza nuestra parroquia</h2>
-        </div>
-    </div>
-    <div class="row">
-        <div class="column">
-            <iframe 
-                title="Parroquia San Juan Pablo II Fracc. Pomoca"
-                src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d7586.915146001657!2d-92.930301!3d18.05036!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85ee778cd83be5c1%3A0xecc19e48a34c6cc4!2sParroquia%20San%20Juan%20Pablo%20II!5e0!3m2!1ses-419!2smx!4v1765473257090!5m2!1ses-419!2smx"
-                style="border:0; width:100%; height:500px;"
-                allowfullscreen=""
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade">
-            </iframe>
-        </div>
-    </div>
-</section>
-
-<!-- Footer -->
-<footer style="height: 350px;" class="s-footer">
-    <div class="row footer-top">
-        <div class="column large-full">
-            <h4 style="font-size: 2.1rem; margin-bottom: 0rem;" class="MoonBold">
-                Parroquia San Juan Pablo II
-            </h4>
-            <div style="margin-bottom: 20px;">
-                Fracc. Pomoca, Nacajuca, Tabasco · México
             </div>
-            
-            <!-- Colaboración -->
-            <div>
-            <a class="site-logo">
-            <img style="width: 300px; padding: 0px; padding-top: 0px; height: auto; margin: 0px; margin-bottom: 0.4rem;" src="../images/colaboracion.png"
-                 alt="Colaboración de la Parroquia San Juan Pablo II con Juntos por San Juan Pablo II de ChrisWorld™">
-            </a>
-            </div>
-            
-        </div>
-    </div>
 
-    <!-- Copyright -->
-    <div class="row footer-bottom">
-        <div class="column">
-            <span style="margin: 26px; margin-left: 0px; margin-top: 30px; margin-right: 0px; margin-bottom: 0px;">
-                &copy; 2026 - Parroquia San Juan Pablo II Fracc. Pomoca
-            </span>
-        </div>
-    </div>
-</footer>
+        </section>
 
-    <!-- Bienvenida universal -->
-<div
-    id="bienvenida-universal"
-    class="bienvenida-universal"
-    role="status"
-    aria-live="polite"
-    hidden
-></div>
-<script src="https://sanjuanpabloiipomoca.org/addons/bienvenida.js" defer></script>
+    </main>
+
+    <footer class="footer">
+        ERROR 503 &nbsp;·&nbsp; INTENTELO DE NUEVO MÁS TARDE
+    </footer>
+
+    <script>
+        /* ==========================================
+           SERVER ERROR — JAVASCRIPT
+        ========================================== */
+
+        (() => {
+            "use strict";
+
+            const retryButton = document.getElementById("retryButton");
+
+            retryButton.addEventListener("click", () => {
+
+                if (retryButton.classList.contains("loading")) return;
+
+                retryButton.classList.add("loading");
+                retryButton.disabled = true;
+
+                // Recargar la página después de una breve animación
+                setTimeout(() => {
+                    window.location.reload();
+                }, 800);
+
+            });
+
+        })();
+    </script>
+
 </body>
 </html>
