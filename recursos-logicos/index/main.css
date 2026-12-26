@@ -185,6 +185,7 @@ h6, .h6 {
   letter-spacing: .3rem;
 }
 
+
 p img {
   margin: 0;
 }
@@ -193,9 +194,9 @@ p.lead {
   font-family: var(--sj-font-body);
   font-weight: 500;
   font-size: 2.8rem;
-  line-height: 1.857;
+  line-height: 1.1;
   margin-bottom: 3.6rem;
-  color: var(--sj-color-black);
+  color: var(--sj-color-white);
 }
 
 @media screen and (max-width:1200px) {
