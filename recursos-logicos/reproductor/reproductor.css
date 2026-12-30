@@ -1,0 +1,370 @@
+
+/* ==========================================
+   REPRODUCTOR DE VIDEO
+   REZA CON EL PAPA
+   Parroquia San Juan Pablo II
+   ========================================== */
+
+:root {
+    --rp-color-primary: #3b0d11;
+    --rp-color-secondary: #faf6f0;
+    --rp-color-background: #000000;
+
+    --rp-radius: 16px;
+    --rp-button-size: 42px;
+    --rp-button-radius: 8px;
+
+    --rp-transition: 700ms ease;
+}
+
+/* ==========================================
+   SECCIÓN
+   ========================================== */
+
+.seccion-reza {
+    width: 100%;
+    background: #ffffff;
+    color: #16090b;
+    padding: 40px 20px;
+}
+
+/* ==========================================
+   CONTENEDOR DEL REPRODUCTOR
+   ========================================== */
+
+.reproductor {
+    position: relative;
+
+    width: 100%;
+    max-width: 1000px;
+
+    aspect-ratio: 16 / 9;
+
+    margin: 0 auto;
+    overflow: hidden;
+
+    background: #000000;
+
+    border-radius: var(--rp-radius);
+}
+
+/* ==========================================
+   VIDEO
+   ========================================== */
+
+.reproductor video {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    background: #000000;
+
+    opacity: 0;
+
+    transition: opacity var(--rp-transition);
+}
+
+.reproductor video.reproductor__video--entrada {
+    opacity: 1;
+}
+
+/* ==========================================
+   PORTADA
+   ========================================== */
+
+.reproductor__portada {
+    position: absolute;
+    inset: 0;
+
+    z-index: 5;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #000000;
+
+    background-image: url("../../recursos-visuales/reproductor/diciembre-2026.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    opacity: 1;
+    visibility: visible;
+
+    cursor: pointer;
+
+    transition: opacity 700ms ease;
+}
+
+.reproductor__portada::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.25);
+
+    pointer-events: none;
+}
+
+.reproductor__portada--salida {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.reproductor__portada[hidden] {
+    display: none !important;
+}
+
+/* ==========================================
+   CONTROLES
+   ========================================== */
+
+.reproductor__controles {
+    position: absolute;
+    inset: auto 0 0;
+
+    z-index: 6;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 14px;
+
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.8),
+        transparent
+    );
+
+    opacity: 1;
+
+    transition: opacity 250ms ease;
+}
+
+/* Ocultar controles durante reproducción */
+
+.reproductor--reproduciendo .reproductor__controles {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Mostrar controles */
+
+.reproductor--mostrar-controles .reproductor__controles {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* ==========================================
+   GRUPOS DE BOTONES
+   ========================================== */
+
+.reproductor__grupo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* ==========================================
+   BOTONES
+   ========================================== */
+
+.reproductor__boton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 var(--rp-button-size);
+
+    width: var(--rp-button-size);
+    height: var(--rp-button-size);
+
+    padding: 0;
+
+    border: none;
+    border-radius: var(--rp-button-radius);
+
+    background: transparent;
+
+    cursor: pointer;
+
+    transition:
+        background 180ms ease,
+        transform 180ms ease;
+}
+
+.reproductor__boton:hover {
+    background: rgba(250, 246, 240, 0.13);
+}
+
+.reproductor__boton:active {
+    transform: scale(0.92);
+}
+
+.reproductor__boton img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    aspect-ratio: 1 / 1;
+
+    object-fit: contain;
+
+    pointer-events: none;
+    user-select: none;
+}
+
+.reproductor__boton[hidden] {
+    display: none !important;
+}
+
+/* Botón principal */
+
+.reproductor__boton--principal {
+    --rp-button-size: 52px;
+}
+
+/* ==========================================
+   SUBTÍTULOS NATIVOS WEBVTT
+   ========================================== */
+
+.reproductor video::cue {
+    color: #ffffff;
+
+    background-color: rgba(0, 0, 0, 0.78);
+
+    font-family: Arial, sans-serif;
+
+    font-size: 18px;
+    font-weight: 600;
+
+    text-shadow: 0 2px 4px #000000;
+}
+
+/* ==========================================
+   PANTALLA COMPLETA
+   ========================================== */
+
+.reproductor:fullscreen {
+    width: 100%;
+    height: 100%;
+
+    max-width: none;
+
+    aspect-ratio: auto;
+
+    border-radius: 0;
+
+    background: #000000;
+}
+
+.reproductor:fullscreen video {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+/* ==========================================
+   ACCESIBILIDAD
+   ========================================== */
+
+.reproductor__boton:focus-visible {
+    outline: 2px solid var(--rp-color-secondary);
+    outline-offset: 3px;
+}
+
+/* ==========================================
+   DISPOSITIVOS MÓVILES
+   ========================================== */
+
+@media (max-width: 600px) {
+
+    .seccion-reza {
+        padding: 30px 0;
+    }
+
+    .seccion-reza .reproductor {
+        width: 100%;
+        max-width: none;
+
+        border-radius: 0;
+    }
+
+    .reproductor__controles {
+        padding: 9px;
+        gap: 8px;
+    }
+
+    .reproductor__grupo {
+        gap: 7px;
+    }
+
+    .reproductor__boton {
+        --rp-button-size: 36px;
+    }
+
+    .reproductor__boton--principal {
+        --rp-button-size: 44px;
+    }
+
+    .reproductor video::cue {
+        font-size: 15px;
+    }
+}
+
+/* ==========================================
+   MOVIMIENTO REDUCIDO
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .reproductor *,
+    .reproductor *::before,
+    .reproductor *::after {
+        transition: none !important;
+    }
+
+}
+
+/* ==========================================
+   TRANSICIÓN ENTRE SECCIONES
+   ========================================== */
+
+.seccion-reza {
+    display: grid;
+    grid-template-rows: 1fr;
+    opacity: 1;
+
+    transition:
+        grid-template-rows 900ms ease,
+        opacity 600ms ease,
+        padding 900ms ease;
+}
+
+.seccion-reza__contenido {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.seccion-reza.seccion-reza--salida {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .seccion-reza {
+        transition: none !important;
+    }
+}
