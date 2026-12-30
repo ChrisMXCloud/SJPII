@@ -54,6 +54,21 @@
 
 }
 
+/* Chrome, Edge, Safari */
+::-webkit-scrollbar {
+    display: none;
+}
+
+/* Firefox */
+html {
+    scrollbar-width: none;
+}
+
+/* Internet Explorer y Edge antiguo */
+body {
+    -ms-overflow-style: none;
+}
+
 
 /* ===================================================================
  * # base style overrides
