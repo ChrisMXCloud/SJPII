@@ -1,5 +1,20 @@
      /* DONATIVOS */
 
+/* Chrome, Edge, Safari */
+::-webkit-scrollbar {
+    display: none;
+}
+
+/* Firefox */
+html {
+    scrollbar-width: none;
+}
+
+/* Internet Explorer y Edge antiguo */
+body {
+    -ms-overflow-style: none;
+}
+
         .donation-intro {
             max-width: 850px;
             margin: 0 auto;
