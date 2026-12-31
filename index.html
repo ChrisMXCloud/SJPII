@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="../recursos-logicos/index/base.css">
     <link rel="stylesheet" href="../recursos-logicos/index/main.css">
     <link rel="stylesheet" href="../recursos-logicos/index/navegacion.css">
+    <link rel="stylesheet" href="../recursos-logicos/reproductor/reproductor.css">
     
     <!-- JavaScript -->
     <script src="../recursos-logicos/index/main.js"></script>
@@ -96,7 +97,7 @@
                         class="btn btn--stroke smoothscroll">
                         Inicio
                     </a>
-                    <a href="#horarios"
+                    <a href="../DonaATuParroquia/"
                         class="btn btn--stroke smoothscroll">
                         Donar en línea
                     </a>
@@ -224,7 +225,7 @@
 </section>
     
     <!-- Vatican News -->
-<section style="padding-top: 5rem; padding-bottom: 10rem;" id="ubicanos" class="s-events">
+<section style="padding-top: 5rem; padding-bottom: 10rem;" id="va" class="s-events">
     <div class="row events-header">
         <div class="column">
             <h2 style="margin-bottom: 0rem; font-size: 3.5rem;" class="head">
@@ -240,6 +241,129 @@
     </div>
 </section>
     
+<section class="seccion-reza">
+
+    <div class="seccion-reza__contenido">
+
+        <h2 style="margin-bottom: 1.5rem; font-size: 3.5rem; text-align: center;" class="head">
+            Reza con el Papa
+        </h2>
+
+        <div class="reproductor" id="reproductor-reza">
+
+            <video
+                id="video-reza"
+                preload="metadata"
+                playsinline
+                poster="../recursos-visuales/reproductor/diciembre-2026.jpg"
+            >
+                <source
+                    src="../recursos-visuales/reproductor/diciembre-2026.mp4"
+                    type="video/mp4"
+                >
+
+                <track
+                    id="subtitulos-es"
+                    kind="subtitles"
+                    src="../recursos-visuales/reproductor/diciembre-2026.vtt"
+                    srclang="es"
+                    label="Español"
+                    default
+                >
+            </video>
+
+            <!-- PORTADA -->
+            <div class="reproductor__portada">
+
+                <button
+                    type="button"
+                    class="reproductor__boton reproductor__boton--principal"
+                    data-action="play"
+                    aria-label="Reproducir video"
+                >
+                    <img
+                        src="../recursos-visuales/reproductor/botones/reproducir.webp"
+                        alt=""
+                    >
+                </button>
+
+            </div>
+
+            <!-- CONTROLES PERSONALIZADOS -->
+            <div class="reproductor__controles">
+
+                <!-- GRUPO IZQUIERDO -->
+                <div class="reproductor__grupo">
+
+                    <button
+                        type="button"
+                        class="reproductor__boton"
+                        data-action="play"
+                        aria-label="Reproducir"
+                    >
+                        <img
+                            src="../recursos-visuales/reproductor/botones/reproducir.webp"
+                            alt=""
+                        >
+                    </button>
+
+                    <button
+                        type="button"
+                        class="reproductor__boton"
+                        data-action="pause"
+                        aria-label="Pausar"
+                        hidden
+                    >
+                        <img
+                            src="../recursos-visuales/reproductor/botones/pausar.webp"
+                            alt=""
+                        >
+                    </button>
+
+                </div>
+
+                <!-- GRUPO DERECHO -->
+                <div class="reproductor__grupo">
+
+                    <button
+                        type="button"
+                        class="reproductor__boton reproductor__boton--subtitulos"
+                        data-action="subtitles"
+                        data-active-image="../recursos-visuales/reproductor/botones/subtitulos-activos.webp"
+                        data-inactive-image="../recursos-visuales/reproductor/botones/subtitulos-inactivos.webp"
+                        aria-label="Activar subtítulos"
+                        aria-pressed="false"
+                    >
+                        <img
+                            src="../recursos-visuales/reproductor/botones/subtitulos-inactivos.webp"
+                            alt=""
+                        >
+                    </button>
+
+                    <button
+                        type="button"
+                        class="reproductor__boton"
+                        data-action="fullscreen"
+                        data-enter-image="../recursos-visuales/reproductor/botones/pantalla-completa.webp"
+                        data-exit-image="../recursos-visuales/reproductor/botones/salir-pantalla-completa.webp"
+                        aria-label="Pantalla completa"
+                    >
+                        <img
+                            src="../recursos-visuales/reproductor/botones/pantalla-completa.webp"
+                            alt=""
+                        >
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
 <!-- Ubicación -->
 <section style="padding-top: 5rem; padding-bottom: 10rem;" id="ubicanos" class="s-events">
     <div class="row events-header">
@@ -294,5 +418,8 @@
         </div>
     </div>
 </footer>
+
+<!-- JavaScript del reproductor -->
+<script src="../recursos-logicos/reproductor/reproductor.js" defer></script>
 </body>
 </html>
